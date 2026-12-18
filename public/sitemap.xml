@@ -6,48 +6,129 @@
   <!-- Home -->
   <url>
     <loc>https://mileszeilstra.nl/en</loc>
-    <lastmod>2026-02-03</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mileszeilstra.nl/en" />
     <xhtml:link rel="alternate" hreflang="nl" href="https://mileszeilstra.nl/nl" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mileszeilstra.nl/en" />
   </url>
   <url>
     <loc>https://mileszeilstra.nl/nl</loc>
-    <lastmod>2026-02-03</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mileszeilstra.nl/en" />
     <xhtml:link rel="alternate" hreflang="nl" href="https://mileszeilstra.nl/nl" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mileszeilstra.nl/en" />
   </url>
 
-  <!-- GetCooked -->
+  <!-- Evers & Evers -->
   <url>
-    <loc>https://mileszeilstra.nl/en/projects/getcooked</loc>
-    <lastmod>2026-02-03</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mileszeilstra.nl/en/projects/getcooked" />
-    <xhtml:link rel="alternate" hreflang="nl" href="https://mileszeilstra.nl/nl/projects/getcooked" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mileszeilstra.nl/en/projects/getcooked" />
+    <loc>https://mileszeilstra.nl/en/projects/evers-vgo</loc>
+    <lastmod>2026-08-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mileszeilstra.nl/en/projects/evers-vgo" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mileszeilstra.nl/nl/projects/evers-vgo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mileszeilstra.nl/en/projects/evers-vgo" />
   </url>
   <url>
-    <loc>https://mileszeilstra.nl/nl/projects/getcooked</loc>
-    <lastmod>2026-02-03</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mileszeilstra.nl/en/projects/getcooked" />
-    <xhtml:link rel="alternate" hreflang="nl" href="https://mileszeilstra.nl/nl/projects/getcooked" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mileszeilstra.nl/en/projects/getcooked" />
+    <loc>https://mileszeilstra.nl/nl/projects/evers-vgo</loc>
+    <lastmod>2026-08-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mileszeilstra.nl/en/projects/evers-vgo" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mileszeilstra.nl/nl/projects/evers-vgo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mileszeilstra.nl/en/projects/evers-vgo" />
+  </url>
+
+  <!-- FirePro Benelux -->
+  <url>
+    <loc>https://mileszeilstra.nl/en/projects/firepro</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mileszeilstra.nl/en/projects/firepro" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mileszeilstra.nl/nl/projects/firepro" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mileszeilstra.nl/en/projects/firepro" />
+  </url>
+  <url>
+    <loc>https://mileszeilstra.nl/nl/projects/firepro</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mileszeilstra.nl/en/projects/firepro" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mileszeilstra.nl/nl/projects/firepro" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mileszeilstra.nl/en/projects/firepro" />
+  </url>
+
+  <!-- DraftGap -->
+  <url>
+    <loc>https://mileszeilstra.nl/en/projects/draftgap</loc>
+    <lastmod>2026-08-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mileszeilstra.nl/en/projects/draftgap" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mileszeilstra.nl/nl/projects/draftgap" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mileszeilstra.nl/en/projects/draftgap" />
+  </url>
+  <url>
+    <loc>https://mileszeilstra.nl/nl/projects/draftgap</loc>
+    <lastmod>2026-08-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mileszeilstra.nl/en/projects/draftgap" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mileszeilstra.nl/nl/projects/draftgap" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mileszeilstra.nl/en/projects/draftgap" />
+  </url>
+
+  <!-- Impakt -->
+  <url>
+    <loc>https://mileszeilstra.nl/en/projects/impakt</loc>
+    <lastmod>2026-08-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mileszeilstra.nl/en/projects/impakt" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mileszeilstra.nl/nl/projects/impakt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mileszeilstra.nl/en/projects/impakt" />
+  </url>
+  <url>
+    <loc>https://mileszeilstra.nl/nl/projects/impakt</loc>
+    <lastmod>2026-08-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mileszeilstra.nl/en/projects/impakt" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mileszeilstra.nl/nl/projects/impakt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mileszeilstra.nl/en/projects/impakt" />
   </url>
 
   <!-- NatuurMoment -->
   <url>
     <loc>https://mileszeilstra.nl/en/projects/natuurmoment</loc>
-    <lastmod>2026-02-03</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mileszeilstra.nl/en/projects/natuurmoment" />
     <xhtml:link rel="alternate" hreflang="nl" href="https://mileszeilstra.nl/nl/projects/natuurmoment" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mileszeilstra.nl/en/projects/natuurmoment" />
   </url>
   <url>
     <loc>https://mileszeilstra.nl/nl/projects/natuurmoment</loc>
-    <lastmod>2026-02-03</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mileszeilstra.nl/en/projects/natuurmoment" />
     <xhtml:link rel="alternate" hreflang="nl" href="https://mileszeilstra.nl/nl/projects/natuurmoment" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mileszeilstra.nl/en/projects/natuurmoment" />
   </url>
+
+  <!-- SonarPoppy -->
+  <url>
+    <loc>https://mileszeilstra.nl/en/projects/sonarpoppy</loc>
+    <lastmod>2026-08-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mileszeilstra.nl/en/projects/sonarpoppy" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mileszeilstra.nl/nl/projects/sonarpoppy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mileszeilstra.nl/en/projects/sonarpoppy" />
+  </url>
+  <url>
+    <loc>https://mileszeilstra.nl/nl/projects/sonarpoppy</loc>
+    <lastmod>2026-08-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mileszeilstra.nl/en/projects/sonarpoppy" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mileszeilstra.nl/nl/projects/sonarpoppy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mileszeilstra.nl/en/projects/sonarpoppy" />
+  </url>
+
+  <!-- GetCooked -->
+  <url>
+    <loc>https://mileszeilstra.nl/en/projects/getcooked</loc>
+    <lastmod>2026-08-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mileszeilstra.nl/en/projects/getcooked" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mileszeilstra.nl/nl/projects/getcooked" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mileszeilstra.nl/en/projects/getcooked" />
+  </url>
+  <url>
+    <loc>https://mileszeilstra.nl/nl/projects/getcooked</loc>
+    <lastmod>2026-08-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mileszeilstra.nl/en/projects/getcooked" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mileszeilstra.nl/nl/projects/getcooked" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mileszeilstra.nl/en/projects/getcooked" />
+  </url>
+
 </urlset>

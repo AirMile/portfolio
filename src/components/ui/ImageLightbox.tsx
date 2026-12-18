@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { m, AnimatePresence } from 'motion/react'
 
 interface ImageLightboxProps {
@@ -21,18 +23,33 @@ export function ImageLightbox({
   hasNext,
   hasPrev,
 }: ImageLightboxProps) {
-  return (
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const isOpen = index !== null
+
+  // The overlay lives on <body>, far from the image in tab order: move focus
+  // into it on open and hand it back to the opener on close.
+  useEffect(() => {
+    if (!isOpen) return
+    const opener = document.activeElement as HTMLElement | null
+    closeRef.current?.focus()
+    return () => opener?.focus?.()
+  }, [isOpen])
+
+  // Rendered on <body>: the page sits in its own stacking context (sky-tile),
+  // so from inside it the overlay could never cover the fixed site header.
+  return createPortal(
     <AnimatePresence>
       {index !== null && (
         <m.div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
+          className="bg-scrim/95 fixed inset-0 z-50 flex items-center justify-center p-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
         >
           <button
-            className="absolute top-4 right-4 z-10 rounded-full border border-white/20 bg-black/50 p-3 text-white backdrop-blur-sm transition-colors hover:bg-black/70"
+            ref={closeRef}
+            className="border-on-scrim/70 bg-scrim text-on-scrim hover:bg-scrim/80 focus-visible:ring-scrim focus-visible:outline-on-scrim absolute top-4 right-4 z-10 rounded-full border p-3 transition-colors focus-visible:ring-4"
             onClick={(e) => {
               e.stopPropagation()
               onClose()
@@ -56,7 +73,7 @@ export function ImageLightbox({
 
           {hasPrev && (
             <button
-              className="absolute left-4 z-10 rounded-full border border-white/20 bg-black/50 p-3 text-white backdrop-blur-sm transition-colors hover:bg-black/70"
+              className="border-on-scrim/70 bg-scrim text-on-scrim hover:bg-scrim/80 focus-visible:ring-scrim focus-visible:outline-on-scrim absolute left-4 z-10 rounded-full border p-3 transition-colors focus-visible:ring-4"
               onClick={(e) => {
                 e.stopPropagation()
                 onPrev()
@@ -82,7 +99,7 @@ export function ImageLightbox({
             key={images[index]}
             src={images[index]}
             alt={`${title} screenshot ${index + 1}`}
-            className="max-h-[90vh] max-w-[90vw] cursor-pointer rounded-lg object-contain"
+            className="text-on-scrim max-h-[90vh] max-w-[90vw] cursor-pointer rounded-lg object-contain"
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.9, opacity: 0 }}
@@ -96,7 +113,7 @@ export function ImageLightbox({
 
           {hasNext && (
             <button
-              className="absolute right-4 z-10 rounded-full border border-white/20 bg-black/50 p-3 text-white backdrop-blur-sm transition-colors hover:bg-black/70"
+              className="border-on-scrim/70 bg-scrim text-on-scrim hover:bg-scrim/80 focus-visible:ring-scrim focus-visible:outline-on-scrim absolute right-4 z-10 rounded-full border p-3 transition-colors focus-visible:ring-4"
               onClick={(e) => {
                 e.stopPropagation()
                 onNext()
@@ -119,12 +136,13 @@ export function ImageLightbox({
           )}
 
           {images.length > 1 && (
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-black/50 px-4 py-2 text-sm text-white backdrop-blur-sm">
+            <div className="bg-scrim/70 text-on-scrim absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full px-4 py-2 text-sm backdrop-blur-sm">
               {index + 1} / {images.length}
             </div>
           )}
         </m.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   )
 }

@@ -1,8 +1,381 @@
 @import 'lenis/dist/lenis.css';
 @import 'tailwindcss';
 
+/* Palette shared with AERTX (app/(frontend)/globals.css, --pal-*). */
 @theme {
-  --font-sans: 'Sora', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: oklch(0.9707 0.008 114.2);
+  /* The flat tile between two skies: the palest blue of the day sky */
+  --color-mist: oklch(0.955 0.02 250);
+  --color-surface: oklch(0.99 0.004 114.2);
+  --color-ink: oklch(0.26 0.035 252);
+  --color-ink-muted: oklch(0.4 0.025 250);
+  --color-primary: oklch(0.3858 0.0988 261.2);
+  --color-primary-hover: oklch(0.33 0.09 261.2);
+  --color-primary-ink: oklch(0.9707 0.008 114.2);
+  --color-accent: oklch(0.47 0.085 260);
+  --color-soft: oklch(0.93 0.017 255);
+  --color-subtle: oklch(0.945 0.01 252);
+  --color-line: oklch(0.885 0.014 252);
+  --color-control: oklch(0.532 0.047 249);
+  --color-ring: oklch(0.525 0.06 250);
+  --color-sky: oklch(0.87 0.034 255);
+  --color-sky-haze: oklch(0.93 0.017 255);
+  --color-scrim: oklch(0.2 0.04 255);
+  --color-on-scrim: oklch(0.97 0.006 250);
+  --color-success: oklch(0.52 0.1 155);
+  --color-error: oklch(0.54 0.17 27);
+
+  --shadow-card:
+    0 1px 2px oklch(0.386 0.058 251 / 0.06),
+    0 8px 24px -12px oklch(0.386 0.058 251 / 0.18);
+
+  /* Hero entrance, as on AERTX: the text rises in */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-hero-in: hero-in 0.6s var(--ease-out-expo) both;
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background-color: var(--color-sky);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+/*
+ * Sky tiles, ported from AERTX (app/(frontend)/globals.css). A page is a
+ * stack of tiles: one light sky that runs under most of it (a baked mesh
+ * gradient, public/sky/*.webp, with a living canvas on top for a mouse) and
+ * the dark evening sky that closes it. The image stretches with the tile; a
+ * mesh is soft already, so that costs nothing visible.
+ */
+:root {
+  --sky-hemel: #aad2f6;
+  --sky-ijs: #e5f2ff;
+  --sky-staal: #98c1ea;
+
+  --glass-color: var(--color-paper);
+  --glass-edge: oklch(1 0 0);
+  --glass-shade: var(--color-control);
+  --glass-clear-alpha: 0.5;
+  --glass-frost-alpha: 0.55;
+  --glass-haze-alpha: 0.72;
+  --glass-tint-alpha: 0.55;
+  --shadow-glass:
+    0 12px 32px -8px oklch(0.386 0.058 251 / 0.14),
+    0 4px 8px -4px oklch(0.386 0.058 251 / 0.08);
+}
+
+/*
+ * Phones and small tablets: no backdrop-filter. It cannot be cached while
+ * scrolling and a card is nearly full width there, so a more opaque pane
+ * looks the same and scrolls smoothly.
+ */
+@media (max-width: 768px) {
+  :root {
+    --glass-clear-alpha: 0.85;
+    --glass-frost-alpha: 0.85;
+    --glass-haze-alpha: 0.92;
+    --glass-tint-alpha: 0.8;
+  }
+}
+
+@layer components {
+  .sky-tile {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    background-color: var(--color-paper);
+  }
+  /* Grey text sits on the sky or on glass that lets it through: 7.2:1 on staal. */
+  .sky-tile-light {
+    --color-ink-muted: oklch(0.3 0.025 252);
+  }
+  .sky-phase {
+    position: absolute;
+    inset: 0;
+  }
+  /*
+   * Light skies: a mesh gradient from lib/sky/compositions.ts, baked to an
+   * image of a few kB. SkyTile sets the wide and the tall image as variables.
+   * Stretching it to the tile is fine: the points are in %, not in pixels.
+   */
+  .sky-mesh {
+    background-color: var(--sky-hemel);
+    background-image: var(--sky-tall);
+    background-size: 100% 100%;
+  }
+  @media (min-width: 40rem) {
+    .sky-mesh {
+      background-image: var(--sky-wide);
+    }
+  }
+
+  /*
+   * Living sky (components/sky/LivingSky.tsx): a canvas over the still image
+   * that draws the same mesh. No fade: scrolling inside a fade right after
+   * the first hover makes Chrome wait for one large composite.
+   */
+  .sky-live {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+  }
+  .sky-live[data-ready] {
+    opacity: 1;
+  }
+
+  /*
+   * Dark tile: navy with one wide glow along the top. Everything inside reads
+   * the night tokens, so the same utilities stay legible.
+   */
+  .sky-deep {
+    background:
+      radial-gradient(
+        150% 75% at 50% 0%,
+        color-mix(in oklab, oklch(0.5253 0.0788 259.6) 30%, transparent),
+        transparent 75%
+      ),
+      oklch(0.3858 0.0988 261.2);
+    --color-ink: oklch(0.97 0.006 250);
+    --color-ink-muted: oklch(0.82 0.02 252);
+    --color-line: oklch(1 0 0 / 0.16);
+    --color-control: oklch(0.7 0.03 252);
+    --color-soft: oklch(0.36 0.06 262);
+    --color-ring: oklch(0.85 0.08 250);
+    --color-primary: oklch(0.97 0.006 250);
+    --color-primary-hover: oklch(0.9 0.02 250);
+    --color-primary-ink: oklch(0.3858 0.0988 261.2);
+    --glass-color: oklch(0.26 0.05 262);
+    --glass-edge: oklch(0.9 0.02 250);
+    --glass-shade: oklch(0.12 0.03 262);
+    color: var(--color-ink);
+  }
+  .sky-deep ::selection {
+    background-color: oklch(0.5253 0.0788 259.6);
+    color: oklch(0.97 0.006 250);
+  }
+
+  /*
+   * Clouds drifting slowly over a light sky: two layers of one seamless image
+   * at different sizes and speeds, so the overlap never visibly repeats. Only
+   * `translate` moves, in steps of 1/8 s, so the compositor is idle in between.
+   */
+  .sky-clouds {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .sky-clouds::before,
+  .sky-clouds::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 calc(-1 * var(--cloud-w));
+    width: calc(100% + var(--cloud-w));
+    background: url('/sky/clouds.webp') 0 var(--cloud-y) / var(--cloud-w)
+      var(--cloud-h) repeat;
+    animation: sky-drift var(--cloud-t) steps(var(--cloud-steps)) infinite;
+    will-change: translate;
+  }
+  /*
+   * --sky-clouds dims both layers per tile (1 = full). The canvas of the
+   * living sky reads the same size, position and opacity from these rules.
+   */
+  .sky-clouds::before {
+    --cloud-w: var(--cloud-w-a, 1600px);
+    --cloud-h: var(--cloud-h-a, 800px);
+    --cloud-y: var(--cloud-y-a, 0px);
+    --cloud-t: var(--cloud-t-a, 420s);
+    --cloud-steps: var(--cloud-steps-a, 3360);
+    opacity: calc(0.5 * var(--sky-clouds, 1));
+  }
+  .sky-clouds::after {
+    --cloud-w: var(--cloud-w-b, 2400px);
+    --cloud-h: var(--cloud-h-b, 1200px);
+    --cloud-y: var(--cloud-y-b, -380px);
+    --cloud-t: var(--cloud-t-b, 340s);
+    --cloud-steps: var(--cloud-steps-b, 2720);
+    opacity: calc(0.3 * var(--sky-clouds, 1));
+    scale: -1 1;
+  }
+  /*
+   * Once the sky of a tile is alive the canvas draws the clouds itself, so a
+   * brushed gap drifts along and stays clear. This layer then gives way in
+   * the same frame the canvas appears.
+   */
+  .sky-live[data-ready][data-clouds] + .sky-clouds {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sky-clouds::before,
+    .sky-clouds::after {
+      animation: none;
+    }
+  }
+
+  /* Fine grain over the sky, so a soft gradient does not band. */
+  .sky-grain {
+    position: absolute;
+    inset: 0;
+    opacity: var(--sky-grain, 0.2);
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  @media (max-width: 768px) {
+    .sky-grain {
+      display: none;
+    }
+  }
+
+  /*
+   * Glass family. Use it only where a sky sits behind it, never glass in
+   * glass, and keep form controls solid.
+   *
+   *   clear  nav, floating controls   ink text only
+   *   frost  cards, frames            muted text allowed
+   *   haze   panels with long text    muted text allowed
+   *   tint   pills, badges            ink text only
+   */
+  :is(.glass-clear, .glass-frost, .glass-haze, .glass-tint) {
+    --_blur: 24px;
+    --_alpha: var(--glass-frost-alpha);
+    --_tint: var(--glass-color);
+    background-color: color-mix(
+      in oklab,
+      var(--_tint) calc(var(--_alpha) * 100%),
+      transparent
+    );
+    border: 1px solid color-mix(in oklab, var(--glass-edge) 45%, transparent);
+    /* Thickness: light top edge, darker bottom edge, tinted shadow. */
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--glass-edge) 60%, transparent),
+      inset 0 -1px 0 color-mix(in oklab, var(--glass-shade) 18%, transparent),
+      var(--shadow-glass);
+  }
+  @media (min-width: 769px) {
+    :is(.glass-clear, .glass-frost, .glass-haze, .glass-tint) {
+      -webkit-backdrop-filter: blur(var(--_blur)) saturate(150%);
+      backdrop-filter: blur(var(--_blur)) saturate(150%);
+    }
+  }
+  .glass-clear {
+    --_blur: 12px;
+    --_alpha: var(--glass-clear-alpha);
+  }
+  .glass-haze {
+    --_blur: 40px;
+    --_alpha: var(--glass-haze-alpha);
+  }
+  .glass-tint {
+    --_blur: 16px;
+    --_alpha: var(--glass-tint-alpha);
+    --_tint: var(--color-sky);
+    box-shadow: inset 0 1px 0
+      color-mix(in oklab, var(--glass-edge) 50%, transparent);
+  }
+  .sky-deep .glass-tint {
+    --_tint: oklch(0.4 0.07 260);
+  }
+  @supports not (
+    (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+  ) {
+    :is(.glass-clear, .glass-frost, .glass-haze, .glass-tint) {
+      background-color: var(--_tint);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    :is(.glass-clear, .glass-frost, .glass-haze, .glass-tint) {
+      background-color: var(--_tint);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  /* A light streak that sweeps across a button on hover or focus. */
+  .btn-shine {
+    background-image: linear-gradient(
+      115deg,
+      transparent 35%,
+      rgb(255 255 255 / 0.3) 50%,
+      transparent 65%
+    );
+    background-position: 110% 0;
+    background-repeat: no-repeat;
+    background-size: 250% 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .btn-shine:is(:hover, :focus-visible) {
+      animation: btn-shine 0.8s cubic-bezier(0.45, 0, 0.3, 1);
+    }
+  }
+}
+
+/*
+ * Steps 2 and 3 from lib/quality.ts: the machine cannot keep up. Glass
+ * without blur, as a flat tinted pane, and no grain. Outside a @layer, so
+ * this wins from the glass in @layer components.
+ */
+html:is([data-quality='2'], [data-quality='3'])
+  :is(.glass-clear, .glass-frost, .glass-haze, .glass-tint) {
+  background-color: var(--_tint);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:is([data-quality='2'], [data-quality='3']) .sky-grain {
+  display: none;
+}
+/* Step 3: the sky stands still, so the clouds do too. */
+html[data-quality='3'] .sky-clouds::before,
+html[data-quality='3'] .sky-clouds::after {
+  animation-play-state: paused;
+}
+/*
+ * While scrolling (components/sky/ScrollState.tsx) no blur behind the glass:
+ * it moves over a sky that stands still, so every blur would be redone each
+ * frame. The tint stays, so the glass does not change colour.
+ */
+html[data-scrolling] :is(.glass-clear, .glass-frost, .glass-haze, .glass-tint) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+@keyframes sky-drift {
+  to {
+    translate: var(--cloud-w) 0;
+  }
+}
+
+@keyframes btn-shine {
+  from {
+    background-position: 110% 0;
+  }
+  to {
+    background-position: -10% 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

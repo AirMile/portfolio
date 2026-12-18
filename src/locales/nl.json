@@ -9,15 +9,17 @@
       "description": "Dit project bestaat niet of is verwijderd."
     }
   },
+  "nav": {
+    "switchLanguage": "Taal"
+  },
   "hero": {
-    "subtitle": "Fullstack Developer",
-    "tagline": "Bringing ideas to life."
+    "intro": "Freelance webdeveloper en derdejaarsstudent aan Hogeschool Rotterdam."
   },
   "about": {
     "heading": "Over mij",
     "profileAlt": "Profielfoto",
-    "paragraph1": "Ik ben Miles, tweedejaars CMGT-student aan Hogeschool Rotterdam. Wat mij enthousiast maakt aan development is de creatieve vrijheid: een idee bedenken en het zelf tot leven brengen.",
-    "paragraph2": "Van webapplicaties tot games in Godot: ook buiten school ben ik aan het bouwen. Ik leer het liefst door te maken.",
+    "paragraph1": "Ik ben Miles, derdejaars CMGT-student aan Hogeschool Rotterdam. Wat mij enthousiast maakt aan development is de creatieve vrijheid: een idee bedenken en het zelf tot leven brengen.",
+    "paragraph2": "Van webapplicaties tot games in Godot: ook buiten school ben ik aan het bouwen.",
     "paragraph3": "Buiten mijn projecten probeer ik mezelf continu te verbeteren. Ik lees boeken, volg communities over development, design en AI, en pas die kennis toe in hoe ik werk."
   },
   "projects": {
@@ -46,19 +48,7 @@
   },
   "contact": {
     "heading": "Neem contact op",
-    "description": "Interesse in mijn werk of op zoek naar een gemotiveerde stagiair? Laat het me weten.",
-    "form": {
-      "name": "Naam",
-      "email": "Email",
-      "message": "Je bericht...",
-      "submit": "Verstuur bericht",
-      "sending": "Verzenden...",
-      "success": "Bedankt voor je bericht!",
-      "successDetail": "Ik neem zo snel mogelijk contact met je op.",
-      "sendAnother": "Nog een bericht sturen",
-      "error": "Er ging iets mis",
-      "fallback": "Je kan me ook direct bereiken via"
-    }
+    "description": "Interesse in mijn werk of een vraag over een project? Laat het me weten."
   },
   "projectDetail": {
     "notFound": "Project niet gevonden",
@@ -81,6 +71,36 @@
     "scrollToProjects": "Scroll naar projecten"
   },
   "projectData": {
+    "evers-vgo": {
+      "description": "Corporate website voor een vastgoedonderhoudsbedrijf met 40 jaar ervaring. Gebouwd in samenwerking met YourMediaFirst: van een desktopontwerp naar een volledig responsive site die de klant zelf beheert.",
+      "metaDescription": "Evers & Evers - Corporate website voor vastgoedonderhoud, gebouwd met Next.js en Sanity CMS door Miles Zeilstra.",
+      "context": "Evers & Evers verzorgt onderhoud, renovatie en verduurzaming van vastgoed voor aannemers, VvE's en particuliere opdrachtgevers. YourMediaFirst deed het klantcontact, de fotografie, de content en het desktopontwerp. Mijn opdracht: dat ontwerp omzetten naar een werkende site die op elk scherm klopt en die het team zelf kan bijhouden.",
+      "role": "Volledige development. Het aangeleverde desktopontwerp heb ik uitgewerkt voor tablet en mobiel en op een aantal plekken aangescherpt qua flow en UX. Daarnaast het CMS, het offerteformulier en de performance.",
+      "process": [
+        "Desktopontwerp vertaald naar een responsive opzet voor tablet en mobiel",
+        "Sanity CMS ingericht zodat de klant projecten en nieuws zelf beheert",
+        "Offerteformulier met validatie en spambeveiliging, gekoppeld aan een eigen e-mailtemplate via Resend",
+        "Scroll- en pagina-animaties met GSAP, Motion en Lenis",
+        "Aparte productpagina voor de Houtrot App, hun eigen werkwijze voor houtrotsanering",
+        "Geoptimaliseerd voor laadsnelheid en toegankelijkheid (WCAG AA)"
+      ],
+      "result": "Een site die op elk scherm klopt, die het team zelf bijhoudt zonder tussenkomst van een developer, en waar aanvragen binnenkomen als een complete offerteaanvraag in plaats van een los mailtje."
+    },
+    "firepro": {
+      "description": "Website voor FirePro Benelux, leverancier van blussystemen voor scheepvaart, industrie en defensie. Gebouwd in samenwerking met YourMediaFirst: van een Figma-ontwerp naar een site met animaties die de klant zelf beheert.",
+      "metaDescription": "FirePro Benelux - Website voor een leverancier van blussystemen, gebouwd met Next.js en Payload CMS door Miles Zeilstra.",
+      "context": "FirePro Benelux levert blussystemen voor scheepvaart, industrie en defensie. YourMediaFirst leverde het ontwerp in Figma, de teksten en de foto's. Mijn opdracht: daar een werkende site van maken die levendiger aanvoelt dan het statische ontwerp en die klant en bureau zelf kunnen bijhouden.",
+      "role": "Volledige development. Het aangeleverde ontwerp heb ik op een aantal plekken aangepast, de mobiele versie uitgewerkt en de site gebouwd, inclusief het CMS, de animaties en het contactformulier.",
+      "process": [
+        "Figma-ontwerp omgezet naar een responsive site met Next.js en Tailwind CSS",
+        "Payload CMS in dezelfde app, met aparte rollen voor admin, bureau en klant",
+        "Ruim vijftig keurmerken op de homepage als bewijs voor de bezoeker",
+        "Een blok met vier vragen dat de bezoeker naar een offerteaanvraag leidt",
+        "Contactformulier dat inzendingen doorstuurt via Resend, met spambeveiliging",
+        "Scroll- en pagina-animaties met Motion"
+      ],
+      "result": "De site staat live sinds november 2026. Klant en bureau passen teksten, foto's en items zelf aan zonder tussenkomst van een developer."
+    },
     "draftgap": {
       "description": "Een champion pool optimizer voor League of Legends. Analyseer matchups, vind zwakke plekken en krijg suggesties om je pool te verbeteren.",
       "metaDescription": "DraftGap - Een League of Legends champion pool optimizer met matchup analyse en suggesties. Gebouwd door Miles Zeilstra.",
@@ -130,7 +150,7 @@
       "description": "Een interactieve groepsspel in natuurgebieden met foto-bingo en quizvragen.",
       "metaDescription": "NatuurMoment - Een interactieve natuurgame met foto-bingo en quizvragen. Laravel/Livewire teamproject door Miles Zeilstra.",
       "context": "Een interactieve groepsspel voor in natuurgebieden. Spelers maken foto's voor bingo-challenges en beantwoorden quizvragen over de locatie, terwijl ze strijden om de hoogste score.",
-      "role": "In een team van 5 was ik verantwoordelijk voor de backend, het admin panel en het organisator dashboard. Daarnaast de styleguide en wireframes in Figma.",
+      "role": "In een team van 5 had ik een groot aandeel in het ontwerp en de uitwerking van de spelelementen, zoals de fotobingo en de quiz. Daarnaast was ik verantwoordelijk voor de backend, het admin panel en het organisator dashboard, en maakte ik de styleguide en wireframes in Figma.",
       "process": [
         "Concept uitwerking en styleguide/wireframes ontwerpen in Figma",
         "Role-based systeem: speler, organisator en admin",

@@ -19,6 +19,44 @@ export interface Project extends ProjectBase {
 
 export const projectsBase: ProjectBase[] = [
   {
+    slug: 'firepro',
+    title: 'FirePro Benelux',
+    thumbnail: '/images/firepro.webp',
+    images: [
+      '/images/firepro-2.webp',
+      '/images/firepro-3.webp',
+      '/images/firepro-4.webp',
+    ],
+    tags: [
+      'Next.js',
+      'TypeScript',
+      'Tailwind CSS',
+      'Payload CMS',
+      'Client Project',
+    ],
+    liveUrl: 'https://firepro.nl',
+  },
+  {
+    slug: 'evers-vgo',
+    title: 'Evers & Evers',
+    thumbnail: '/images/evers-vgo.webp',
+    images: [
+      '/images/evers-vgo-2.webp',
+      '/images/evers-vgo-3.webp',
+      '/images/evers-vgo-4.webp',
+      '/images/evers-vgo-5.webp',
+      '/images/evers-vgo-6.webp',
+    ],
+    tags: [
+      'Next.js',
+      'TypeScript',
+      'Tailwind CSS',
+      'Sanity CMS',
+      'Client Project',
+    ],
+    liveUrl: 'https://evers-vgo.nl',
+  },
+  {
     slug: 'draftgap',
     title: 'DraftGap',
     thumbnail: '/images/draftgap.webp',

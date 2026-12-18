@@ -1,31 +1,15 @@
-import { m } from 'motion/react'
-
 interface TagProps {
   children: string
-  animated?: boolean
-  animationDelay?: number
+  // Glass pill, for tags that sit directly on a sky tile
+  glass?: boolean
 }
 
-const tagStyles =
-  'rounded-full bg-neutral-800 px-3 py-1 text-sm text-neutral-300'
-
-export function Tag({
-  children,
-  animated = false,
-  animationDelay = 0,
-}: TagProps) {
-  if (animated) {
-    return (
-      <m.span
-        className={tagStyles}
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: animationDelay }}
-      >
-        {children}
-      </m.span>
-    )
-  }
-
-  return <span className={tagStyles}>{children}</span>
+export function Tag({ children, glass = false }: TagProps) {
+  return (
+    <span
+      className={`text-ink rounded-full px-3 py-1 text-sm ${glass ? 'glass-tint' : 'bg-soft'}`}
+    >
+      {children}
+    </span>
+  )
 }

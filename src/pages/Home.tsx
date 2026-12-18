@@ -6,9 +6,10 @@ import { About } from '@/components/sections/About'
 import { Projects } from '@/components/sections/Projects'
 import { Skills } from '@/components/sections/Skills'
 import { Contact } from '@/components/sections/Contact'
-import { ScrollArrow } from '@/components/ui/ScrollArrow'
+import { SkyTile } from '@/components/sky/SkyTile'
 import { useSEO } from '@/hooks/useSEO'
 import { useStructuredData } from '@/hooks/useStructuredData'
+import { useLenis } from '@/components/providers/LenisProvider'
 import { useLocale } from '@/hooks/useLocale'
 import { BASE_URL } from '@/lib/constants'
 
@@ -16,16 +17,23 @@ export function Home() {
   const { t } = useTranslation()
   const locale = useLocale()
   const location = useLocation()
+  const { lenis } = useLenis()
 
   useLayoutEffect(() => {
     const scrollTo = (location.state as { scrollTo?: string } | null)?.scrollTo
     if (scrollTo) {
       const el = document.getElementById(scrollTo)
-      if (el) {
+      if (!el) return
+      if (lenis) {
+        // Through Lenis, so a scroll that is still easing out cannot undo it.
+        // Measure first: Lenis still holds the previous page's height.
+        lenis.resize()
+        lenis.scrollTo(el, { immediate: true, force: true })
+      } else {
         el.scrollIntoView({ behavior: 'instant' })
       }
     }
-  }, [location.state])
+  }, [location.state, lenis])
 
   useSEO({
     title: t('seo.home.title'),
@@ -50,13 +58,18 @@ export function Home() {
   ])
 
   return (
-    <>
-      <Hero />
-      <Projects />
+    // Tiles with a narrow paper seam, as on AERTX: the sky under the work, a
+    // flat pale tile for the about text, sky again, and the dark closing tile.
+    <div className="bg-paper flex flex-col gap-3">
+      <SkyTile variant="day">
+        <Hero />
+        <Projects />
+      </SkyTile>
       <About />
-      <Skills />
+      <SkyTile variant="day">
+        <Skills />
+      </SkyTile>
       <Contact />
-      <ScrollArrow />
-    </>
+    </div>
   )
 }

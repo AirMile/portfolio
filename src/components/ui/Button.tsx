@@ -7,7 +7,7 @@ interface ButtonProps {
   href?: string
   to?: string
   state?: object
-  variant?: 'primary' | 'secondary'
+  variant?: 'primary' | 'secondary' | 'glass'
   className?: string
   onClick?: () => void
   type?: 'button' | 'submit' | 'reset'
@@ -32,11 +32,12 @@ export function Button({
   disabled = false,
 }: ButtonProps) {
   const baseStyles =
-    'inline-flex items-center justify-center px-6 py-3 font-medium rounded-lg transition-colors'
+    'inline-flex items-center justify-center px-6 py-3 font-medium rounded-full transition-colors'
   const variants = {
-    primary: 'bg-white text-neutral-950 hover:bg-neutral-200',
-    secondary:
-      'bg-transparent border border-neutral-700 text-white hover:border-neutral-500',
+    primary: 'btn-shine bg-primary text-primary-ink hover:bg-primary-hover',
+    secondary: 'bg-surface border border-control text-ink hover:bg-soft',
+    // Only on a sky tile: glass needs a sky behind it
+    glass: 'glass-frost text-ink hover:bg-surface/80',
   }
   const disabledStyles = disabled ? 'opacity-50 cursor-not-allowed' : ''
 

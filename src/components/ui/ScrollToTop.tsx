@@ -12,8 +12,8 @@ export function ScrollToTop() {
 
   useEffect(() => {
     const handleScroll = () => {
-      // Show once the user has scrolled past the projects section. The hero is
-      // just a name splash, so projects is the most useful place to jump back to.
+      // Show once the user has scrolled past the projects section: projects
+      // is the most useful place to jump back to.
       const projects = document.getElementById('projects')
       if (projects) {
         const projectsBottom = projects.offsetTop + projects.offsetHeight
@@ -54,7 +54,7 @@ export function ScrollToTop() {
           whileTap={{ scale: 0.9 }}
           transition={{ type: 'spring', stiffness: 400, damping: 17 }}
           onClick={scrollToProjects}
-          className="fixed right-6 bottom-6 z-50 flex h-10 w-10 items-center justify-center rounded-full border border-neutral-600 bg-neutral-800 text-neutral-300 transition-colors hover:border-neutral-400 hover:text-white"
+          className="glass-haze text-ink hover:bg-surface fixed right-6 bottom-6 z-40 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full transition-colors"
           aria-label={t('a11y.scrollToProjects')}
         >
           <svg

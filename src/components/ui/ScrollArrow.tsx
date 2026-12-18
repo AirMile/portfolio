@@ -28,7 +28,7 @@ export function ScrollArrow() {
         opacity: 1,
         y: 0,
         duration: 0.8,
-        delay: 2.2,
+        delay: 1.2,
         ease: 'power3.out',
         onComplete: () => {
           gsap.set(svgRef.current!, { clearProps: 'all' })
@@ -67,7 +67,7 @@ export function ScrollArrow() {
     <a
       href={`#${targetId}`}
       aria-label={t('a11y.scrollToNextSection')}
-      className={`fixed bottom-36 left-1/2 z-20 -translate-x-1/2 pb-4 transition-opacity duration-500 ${hidden ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
+      className={`fixed bottom-6 left-1/2 z-20 -translate-x-1/2 transition-opacity duration-500 ${hidden ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
     >
       <svg
         ref={svgRef}
@@ -76,7 +76,7 @@ export function ScrollArrow() {
         fill="none"
         stroke="currentColor"
         strokeWidth={1.5}
-        className={`size-6 text-neutral-500 hover:text-neutral-300 ${bouncing ? 'animate-bounce' : ''}`}
+        className={`text-ink-muted hover:text-ink size-6 ${bouncing ? 'animate-bounce' : ''}`}
       >
         <path
           strokeLinecap="round"

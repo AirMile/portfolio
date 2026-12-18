@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import {
   BrowserRouter,
   Routes,
@@ -8,29 +8,19 @@ import {
   Navigate,
   Outlet,
 } from 'react-router-dom'
-import {
-  AnimatePresence,
-  MotionConfig,
-  LazyMotion,
-  domAnimation,
-} from 'motion/react'
+import { MotionConfig, LazyMotion, domAnimation } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/react'
 import { LenisProvider, useLenis } from '@/components/providers/LenisProvider'
 import { ScrollToTop } from '@/components/ui/ScrollToTop'
-import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
-import { Starfield, triggerWarp } from '@/components/background'
+import { LanguageSwitch } from '@/components/ui/LanguageSwitch'
+import { ScrollState } from '@/components/sky/ScrollState'
 import { PageTransition } from '@/components/animation/PageTransition'
 import { LanguageRedirect } from '@/components/routing/LanguageRedirect'
+import { Home } from '@/pages/Home'
+import { ProjectDetail } from '@/pages/ProjectDetail'
 import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from '@/lib/constants'
-
-const Home = lazy(() =>
-  import('@/pages/Home').then((m) => ({ default: m.Home }))
-)
-const ProjectDetail = lazy(() =>
-  import('@/pages/ProjectDetail').then((m) => ({ default: m.ProjectDetail }))
-)
 
 function LocaleLayout() {
   const { locale } = useParams<{ locale: string }>()
@@ -66,77 +56,54 @@ function stripLocale(path: string): string {
   return path
 }
 
-function AnimatedRoutes() {
+function PageRoutes() {
   const location = useLocation()
   const { lenis } = useLenis()
-  const prevPathRef = useRef<string | null>(null)
-  const directionRef = useRef(1)
-  const isInitialLoad = prevPathRef.current === null
 
+  // Locale-only changes keep the same page, so they share one key.
   const strippedPath = stripLocale(location.pathname)
-  const prevStripped = prevPathRef.current
-    ? stripLocale(prevPathRef.current)
-    : null
+  const initialPathRef = useRef(strippedPath)
+  const handledPathRef = useRef(strippedPath)
+  const isInitialLoad = initialPathRef.current === strippedPath
 
-  // Calculate direction before render, skip locale-only changes
-  if (prevStripped !== null && prevStripped !== strippedPath) {
-    // Going to home = back (-1), going deeper = forward (1)
-    const isHomePage = !strippedPath.includes('/projects/')
-    const newDirection = isHomePage ? -1 : 1
-    directionRef.current = newDirection
-    // Trigger warp effect for page transition in slide direction
-    triggerWarp(newDirection)
-  }
+  // Start a new page at the top, before the browser paints it.
+  useLayoutEffect(() => {
+    if (handledPathRef.current === strippedPath) return
+    handledPathRef.current = strippedPath
+    initialPathRef.current = ''
 
-  // Update previous path after direction is calculated
-  useEffect(() => {
-    prevPathRef.current = location.pathname
-  }, [location.pathname])
-
-  const direction = directionRef.current
-
-  // Scroll to top after exit animation completes (before enter animation)
-  const handleExitComplete = () => {
     const scrollTo = (location.state as { scrollTo?: string } | null)?.scrollTo
-    // Skip scroll-to-top when target page will handle scrolling
-    if (scrollTo) return
-    if (!location.hash) {
-      if (lenis) {
-        lenis.scrollTo(0, { immediate: true })
-      } else {
-        window.scrollTo(0, 0)
-      }
+    // Skip when the target page handles scrolling itself
+    if (scrollTo || location.hash) return
+    if (lenis) {
+      lenis.scrollTo(0, { immediate: true })
+    } else {
+      window.scrollTo(0, 0)
     }
-  }
+  }, [strippedPath, location.state, location.hash, lenis])
 
   return (
-    <AnimatePresence
-      mode="wait"
-      custom={direction}
-      onExitComplete={handleExitComplete}
-    >
-      <Routes location={location} key={strippedPath}>
-        <Route path="/" element={<LanguageRedirect />} />
-        <Route path="/:locale" element={<LocaleLayout />}>
-          <Route
-            index
-            element={
-              <PageTransition direction={direction} skipInitial={isInitialLoad}>
-                <Home />
-              </PageTransition>
-            }
-          />
-          <Route
-            path="projects/:slug"
-            element={
-              <PageTransition direction={direction} skipInitial={isInitialLoad}>
-                <ProjectDetail />
-              </PageTransition>
-            }
-          />
-        </Route>
-      </Routes>
-    </AnimatePresence>
+    <Routes location={location} key={strippedPath}>
+      <Route path="/" element={<LanguageRedirect />} />
+      <Route path="/:locale" element={<LocaleLayout />}>
+        <Route
+          index
+          element={
+            <PageTransition skipInitial={isInitialLoad}>
+              <Home />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="projects/:slug"
+          element={
+            <PageTransition skipInitial={isInitialLoad}>
+              <ProjectDetail />
+            </PageTransition>
+          }
+        />
+      </Route>
+    </Routes>
   )
 }
 
@@ -146,15 +113,13 @@ function App() {
       <MotionConfig reducedMotion="user">
         <LazyMotion features={domAnimation}>
           <LenisProvider>
-            <div className="min-h-screen bg-neutral-950 text-white">
-              <Starfield />
-              <main className="relative z-10 min-h-screen overflow-x-hidden pt-16">
-                <Suspense fallback={<div className="min-h-screen" />}>
-                  <AnimatedRoutes />
-                </Suspense>
+            <div className="bg-paper text-ink min-h-screen">
+              <ScrollState />
+              <LanguageSwitch />
+              <main className="relative min-h-screen">
+                <PageRoutes />
               </main>
               <ScrollToTop />
-              <LanguageSwitcher />
             </div>
           </LenisProvider>
         </LazyMotion>

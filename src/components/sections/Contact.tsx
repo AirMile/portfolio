@@ -1,35 +1,30 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ContactForm } from '@/components/ui/ContactForm'
+import { Button } from '@/components/ui/Button'
 import { SocialIconButton } from '@/components/ui/SocialIconButton'
 import { FadeIn } from '@/components/animation'
+import { CONTACT_EMAIL } from '@/lib/constants'
 
 export function Contact() {
   const { t } = useTranslation()
-  const [formSuccess, setFormSuccess] = useState(false)
 
   return (
     <section
       id="contact"
-      className="flex min-h-screen items-center justify-center px-6 py-24"
+      className="sky-tile sky-deep flex items-center justify-center px-6 py-28 md:py-40"
     >
       <div className="w-full max-w-xl">
         <FadeIn>
-          <div className="rounded-2xl border border-white/10 bg-neutral-900/50 p-8 backdrop-blur-sm md:p-12">
-            <div className="mb-8 text-center">
-              <h2 className="text-2xl font-bold text-white md:text-3xl">
-                {formSuccess ? t('contact.form.success') : t('contact.heading')}
-              </h2>
-              <p className="mt-3 text-neutral-400">
-                {formSuccess
-                  ? t('contact.form.successDetail')
-                  : t('contact.description')}
-              </p>
-            </div>
-            <ContactForm
-              onStatusChange={(s) => setFormSuccess(s === 'success')}
-            />
-            <div className="mt-8 flex justify-center gap-4 border-t border-white/10 pt-8">
+          <div className="glass-frost rounded-3xl p-8 text-center md:p-12">
+            <h2 className="text-ink text-3xl font-semibold tracking-tight md:text-4xl">
+              {t('contact.heading')}
+            </h2>
+            <p className="text-ink-muted mt-3 text-balance">
+              {t('contact.description')}
+            </p>
+            <Button href={`mailto:${CONTACT_EMAIL}`} className="mt-8">
+              {CONTACT_EMAIL}
+            </Button>
+            <div className="border-line mt-8 flex justify-center gap-4 border-t pt-8">
               <SocialIconButton
                 href="https://github.com/AirMile"
                 label="GitHub"

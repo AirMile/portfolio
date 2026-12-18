@@ -1,3 +1,4 @@
+import { SkyTile } from '@/components/sky/SkyTile'
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -7,9 +8,6 @@ import { useLocale } from '@/hooks/useLocale'
 import { Button } from '@/components/ui/Button'
 import { Tag } from '@/components/ui/Tag'
 import { ImageLightbox } from '@/components/ui/ImageLightbox'
-import { FadeIn } from '@/components/animation/FadeIn'
-import { StaggerContainer } from '@/components/animation/StaggerContainer'
-import { StaggerItem } from '@/components/animation/StaggerItem'
 import { useSEO } from '@/hooks/useSEO'
 import { useStructuredData } from '@/hooks/useStructuredData'
 import { useImageLightbox } from '@/hooks/useImageLightbox'
@@ -73,100 +71,103 @@ export function ProjectDetail() {
 
   if (!project) {
     return (
-      <div className="flex min-h-screen items-center justify-center px-6">
-        <FadeIn>
-          <div className="text-center">
-            <h1 className="text-4xl font-bold text-white">
-              {t('projectDetail.notFound')}
-            </h1>
-            <p className="mt-4 text-neutral-400">
-              {t('projectDetail.notFoundDescription')}
-            </p>
-            <Button to={localePath('/')} className="mt-8">
-              {t('projectDetail.backToHome')}
-            </Button>
-          </div>
-        </FadeIn>
-      </div>
+      <SkyTile
+        variant="horizon"
+        className="flex min-h-dvh items-center justify-center px-6"
+      >
+        <div className="text-center">
+          <h1 className="text-ink text-4xl font-semibold tracking-tight">
+            {t('projectDetail.notFound')}
+          </h1>
+          <p className="text-ink-muted mt-4">
+            {t('projectDetail.notFoundDescription')}
+          </p>
+          <Button to={localePath('/')} className="mt-8">
+            {t('projectDetail.backToHome')}
+          </Button>
+        </div>
+      </SkyTile>
     )
   }
 
   return (
-    <article className="px-6 pt-10 pb-24">
-      <div className="mx-auto max-w-4xl">
-        <FadeIn delay={0.1}>
+    <SkyTile variant="horizon">
+      <article className="min-h-dvh px-6 pt-24 pb-24">
+        <div className="mx-auto max-w-4xl">
           <header>
-            <h1 className="text-4xl font-bold text-white md:text-5xl lg:text-6xl">
+            <h1 className="text-ink text-4xl font-semibold tracking-tight md:text-5xl lg:text-6xl">
               {project.title}
             </h1>
             <div className="mt-4 flex flex-wrap gap-2">
-              {project.tags.map((tag, index) => (
-                <Tag key={tag} animated animationDelay={0.3 + index * 0.05}>
+              {project.tags.map((tag) => (
+                <Tag key={tag} glass>
                   {tag}
                 </Tag>
               ))}
             </div>
           </header>
-        </FadeIn>
 
-        {/* Hero Image */}
-        <FadeIn delay={0.2}>
-          <div
-            className="relative mt-12 aspect-video cursor-zoom-in overflow-hidden rounded-2xl bg-neutral-800"
-            role="button"
-            tabIndex={0}
-            aria-label={t('projectDetail.viewAllImages', {
-              count: allImages.length,
-            })}
-            onClick={() => !imageError && lightbox.open(0)}
-            onKeyDown={(e) => {
-              if ((e.key === 'Enter' || e.key === ' ') && !imageError) {
-                e.preventDefault()
-                lightbox.open(0)
-              }
-            }}
-          >
-            {!imageLoaded && !imageError && (
-              <div className="absolute inset-0 animate-pulse bg-neutral-700" />
-            )}
-            {imageError ? (
-              <div className="flex h-full items-center justify-center">
-                <span className="text-neutral-500">
-                  {t('projectDetail.imageUnavailable')}
-                </span>
-              </div>
-            ) : (
-              <img
-                src={project.thumbnail}
-                alt={t('projectDetail.screenshotAlt', { title: project.title })}
-                className={`h-full w-full object-cover brightness-[0.85] transition-opacity duration-500 ${
-                  imageLoaded ? 'opacity-100' : 'opacity-0'
-                }`}
-                onLoad={() => setImageLoaded(true)}
-                onError={() => setImageError(true)}
-              />
-            )}
+          {/* Hero image, in a glass frame */}
+          <div className="glass-frost mt-10 rounded-[1.75rem] p-2 sm:p-3">
+            <div
+              className="bg-subtle relative aspect-video cursor-zoom-in overflow-hidden rounded-2xl"
+              role="button"
+              tabIndex={0}
+              aria-label={t('projectDetail.viewAllImages', {
+                count: allImages.length,
+              })}
+              onClick={() => !imageError && lightbox.open(0)}
+              onKeyDown={(e) => {
+                if ((e.key === 'Enter' || e.key === ' ') && !imageError) {
+                  e.preventDefault()
+                  lightbox.open(0)
+                }
+              }}
+            >
+              {!imageLoaded && !imageError && (
+                <div className="bg-soft absolute inset-0 animate-pulse" />
+              )}
+              {imageError ? (
+                <div className="flex h-full items-center justify-center">
+                  <span className="text-ink-muted">
+                    {t('projectDetail.imageUnavailable')}
+                  </span>
+                </div>
+              ) : (
+                <img
+                  src={project.thumbnail}
+                  alt={t('projectDetail.screenshotAlt', {
+                    title: project.title,
+                  })}
+                  className={`h-full w-full object-cover transition-opacity duration-200 ${
+                    imageLoaded ? 'opacity-100' : 'opacity-0'
+                  }`}
+                  fetchPriority="high"
+                  decoding="async"
+                  onLoad={() => setImageLoaded(true)}
+                  onError={() => setImageError(true)}
+                />
+              )}
+            </div>
           </div>
-        </FadeIn>
 
-        <ImageLightbox
-          images={allImages}
-          index={lightbox.lightboxIndex}
-          title={project.title}
-          onClose={lightbox.close}
-          onNext={lightbox.next}
-          onPrev={lightbox.prev}
-          hasNext={lightbox.hasNext}
-          hasPrev={lightbox.hasPrev}
-        />
+          <ImageLightbox
+            images={allImages}
+            index={lightbox.lightboxIndex}
+            title={project.title}
+            onClose={lightbox.close}
+            onNext={lightbox.next}
+            onPrev={lightbox.prev}
+            hasNext={lightbox.hasNext}
+            hasPrev={lightbox.hasPrev}
+          />
 
-        <StaggerContainer className="mt-8 space-y-12" staggerDelay={0.15}>
-          {/* View all images button */}
-          {project.images && project.images.length > 0 && (
-            <StaggerItem>
+          <div className="mt-6 space-y-8">
+            {/* View all images button */}
+            {project.images && project.images.length > 0 && (
               <button
                 onClick={() => lightbox.open(0)}
-                className="flex cursor-pointer items-center gap-2 text-sm text-neutral-400 transition-colors hover:text-white"
+                className="text-ink-muted hover:text-ink flex cursor-pointer items-center gap-2 rounded-md text-sm transition-colors"
               >
                 <svg
                   className="h-4 w-4"
@@ -183,64 +184,51 @@ export function ProjectDetail() {
                 </svg>
                 {t('projectDetail.viewAllImages', { count: allImages.length })}
               </button>
-            </StaggerItem>
-          )}
+            )}
 
-          <StaggerItem>
-            <section>
-              <h2 className="text-2xl font-semibold text-white">
-                {t('projectDetail.context')}
-              </h2>
-              <p className="mt-4 leading-relaxed text-neutral-300">
-                {project.context}
-              </p>
-            </section>
-          </StaggerItem>
+            <div className="glass-haze space-y-10 rounded-3xl p-6 md:p-10">
+              <section>
+                <h2 className="text-ink text-2xl font-semibold">
+                  {t('projectDetail.context')}
+                </h2>
+                <p className="text-ink mt-4 leading-relaxed">
+                  {project.context}
+                </p>
+              </section>
 
-          <StaggerItem>
-            <section>
-              <h2 className="text-2xl font-semibold text-white">
-                {t('projectDetail.role')}
-              </h2>
-              <p className="mt-4 leading-relaxed text-neutral-300">
-                {project.role}
-              </p>
-            </section>
-          </StaggerItem>
+              <section>
+                <h2 className="text-ink text-2xl font-semibold">
+                  {t('projectDetail.role')}
+                </h2>
+                <p className="text-ink mt-4 leading-relaxed">{project.role}</p>
+              </section>
 
-          <StaggerItem>
-            <section>
-              <h2 className="text-2xl font-semibold text-white">
-                {t('projectDetail.process')}
-              </h2>
-              <ul className="mt-4 space-y-3">
-                {project.process.map((step, index) => (
-                  <li
-                    key={`step-${index}`}
-                    className="flex gap-4 text-neutral-300"
-                  >
-                    <span className="font-medium text-neutral-500">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    {step}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </StaggerItem>
+              <section>
+                <h2 className="text-ink text-2xl font-semibold">
+                  {t('projectDetail.process')}
+                </h2>
+                <ul className="mt-4 space-y-3">
+                  {project.process.map((step, index) => (
+                    <li key={`step-${index}`} className="text-ink flex gap-4">
+                      <span className="text-ink-muted font-medium">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      {step}
+                    </li>
+                  ))}
+                </ul>
+              </section>
 
-          <StaggerItem>
-            <section>
-              <h2 className="text-2xl font-semibold text-white">
-                {t('projectDetail.result')}
-              </h2>
-              <p className="mt-4 leading-relaxed text-neutral-300">
-                {project.result}
-              </p>
-            </section>
-          </StaggerItem>
+              <section>
+                <h2 className="text-ink text-2xl font-semibold">
+                  {t('projectDetail.result')}
+                </h2>
+                <p className="text-ink mt-4 leading-relaxed">
+                  {project.result}
+                </p>
+              </section>
+            </div>
 
-          <StaggerItem>
             <div className="flex flex-wrap items-center justify-between gap-4">
               <Button
                 to={localePath('/')}
@@ -259,7 +247,7 @@ export function ProjectDetail() {
                 {project.githubUrl && (
                   <a
                     href={project.githubUrl}
-                    className="inline-flex items-center justify-center rounded-lg border border-neutral-700 p-3 text-white transition-colors hover:border-neutral-500"
+                    className="border-control bg-surface text-ink hover:bg-soft inline-flex items-center justify-center rounded-lg border p-3 transition-colors"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={t('projectDetail.viewOnGitHub')}
@@ -275,9 +263,9 @@ export function ProjectDetail() {
                 )}
               </div>
             </div>
-          </StaggerItem>
-        </StaggerContainer>
-      </div>
-    </article>
+          </div>
+        </div>
+      </article>
+    </SkyTile>
   )
 }
