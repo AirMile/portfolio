@@ -9,12 +9,3 @@ export const CONTACT_EMAIL = 'zeilstramiles@gmail.com'
 export const SUPPORTED_LOCALES = ['en', 'nl'] as const
 export type Locale = (typeof SUPPORTED_LOCALES)[number]
 export const DEFAULT_LOCALE: Locale = 'en'
-
-// Section order used by scroll arrow, snap points, and navigation
-export const SECTIONS = [
-  'hero',
-  'projects',
-  'about',
-  'skills',
-  'contact',
-] as const

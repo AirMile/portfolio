@@ -6,4 +6,4 @@ My personal portfolio, built with React 19, TypeScript, Tailwind CSS 4 and deplo
 
 ## Built With
 
-React 19 / React Router 7 / TypeScript 5.7 / Tailwind CSS 4 / Motion / GSAP / Lenis / i18next / Vercel
+React 19 / React Router 7 / TypeScript 5.7 / Tailwind CSS 4 / Motion / Lenis / i18next / Vercel
