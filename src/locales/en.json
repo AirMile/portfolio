@@ -158,7 +158,7 @@
         "Organizer dashboard: create games, manage players, live monitoring",
         "Admin panel with content management and statistics (ratings, age distribution, trends)"
       ],
-      "result": "The game ran live with real users. The statistics dashboard showed average ratings per location and age distribution."
+      "result": "The game was played by a group of testers. The statistics dashboard showed average ratings per location and age distribution."
     },
     "sonarpoppy": {
       "description": "A music recommendation API that suggests tracks based on genre matching, collaborative filtering and user feedback.",

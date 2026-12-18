@@ -158,7 +158,7 @@
         "Organisator dashboard: games aanmaken, spelers beheren, live monitoren",
         "Admin panel met content beheer en statistieken (ratings, leeftijdsverdeling, trends)"
       ],
-      "result": "De game heeft live gedraaid met echte gebruikers. Het statistieken dashboard liet gemiddelde ratings per locatie en leeftijdsverdeling zien."
+      "result": "De game is gespeeld door een groep testers. Het statistieken dashboard liet gemiddelde ratings per locatie en leeftijdsverdeling zien."
     },
     "sonarpoppy": {
       "description": "Een muziek-aanbevelings API die tracks suggereert op basis van genre matching, collaborative filtering en user feedback.",
