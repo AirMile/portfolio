@@ -102,6 +102,41 @@
 }
 
 @layer components {
+  /*
+   * Haze along the top edge while scrolling down (EdgeHaze.tsx). A fixed layer
+   * with a gradient, no blur: a backdrop-filter recalculates on every scroll
+   * frame, this does not. Thick at the edge and fading softly: a straight
+   * line would draw a visible band.
+   */
+  .edge-haze {
+    position: fixed;
+    top: 0;
+    inset-inline: 0;
+    /* Above the tiles, below the language switch (z-40) */
+    z-index: 30;
+    height: clamp(3rem, 9vh, 5rem);
+    pointer-events: none;
+    /* Without the script no haze, or it would also hang at the top of the page */
+    opacity: 0;
+    will-change: opacity;
+    background-image: linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--color-soft) 90%, transparent) 0%,
+      color-mix(in oklab, var(--color-soft) 66%, transparent) 25%,
+      color-mix(in oklab, var(--color-soft) 36%, transparent) 50%,
+      color-mix(in oklab, var(--color-soft) 12%, transparent) 75%,
+      transparent 100%
+    );
+  }
+  /* Whoever asks for less transparency or more contrast keeps sharp edges */
+  @media (prefers-reduced-transparency: reduce),
+    (prefers-contrast: more),
+    (forced-colors: active),
+    print {
+    .edge-haze {
+      display: none;
+    }
+  }
   .sky-tile {
     position: relative;
     isolation: isolate;

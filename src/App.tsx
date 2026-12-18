@@ -15,6 +15,7 @@ import { SpeedInsights } from '@vercel/speed-insights/react'
 import { LenisProvider, useLenis } from '@/components/providers/LenisProvider'
 import { ScrollToTop } from '@/components/ui/ScrollToTop'
 import { LanguageSwitch } from '@/components/ui/LanguageSwitch'
+import { EdgeHaze } from '@/components/sky/EdgeHaze'
 import { ScrollState } from '@/components/sky/ScrollState'
 import { PageTransition } from '@/components/animation/PageTransition'
 import { LanguageRedirect } from '@/components/routing/LanguageRedirect'
@@ -115,6 +116,7 @@ function App() {
           <LenisProvider>
             <div className="bg-paper text-ink min-h-screen">
               <ScrollState />
+              <EdgeHaze />
               <LanguageSwitch />
               <main className="relative min-h-screen">
                 <PageRoutes />
