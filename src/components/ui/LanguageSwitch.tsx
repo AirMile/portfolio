@@ -3,6 +3,9 @@ import { useTranslation } from 'react-i18next'
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from '@/lib/constants'
 import type { Locale } from '@/lib/constants'
 
+// Shown in this order: Dutch on the left, English on the right
+const SWITCH_ORDER: readonly Locale[] = ['nl', 'en']
+
 function getLocaleFromPath(pathname: string): Locale | null {
   const segment = pathname.split('/')[1]
   if (segment && (SUPPORTED_LOCALES as readonly string[]).includes(segment)) {
@@ -26,7 +29,7 @@ export function LanguageSwitch() {
     >
       {/* Both languages, the current one marked: it shows where you are.
           No state on the links: a stale scrollTo would jump to that section */}
-      {SUPPORTED_LOCALES.map((l) => (
+      {SWITCH_ORDER.map((l) => (
         <Link
           key={l}
           to={location.pathname.replace(`/${locale}`, `/${l}`)}
