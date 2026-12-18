@@ -1,4 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#273f73"/>
-  <text x="16" y="22" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#f6f7f1" text-anchor="middle">MZ</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 328 328" fill="none">
+  <title>Miles Zeilstra</title>
+  <!-- Same tile as the AERTX icon: its navy, white letters, the heavy cut of its wordmark with a lighter slant -->
+  <rect width="328" height="328" rx="44" fill="#142236" />
+  <g fill="#ffffff" transform="translate(62 74) skewX(-8) scale(1 1.2)">
+    <path d="M0 150V0h34l26 62L86 0h34v150H90V62l-20 50H50L30 62v88z" />
+    <path d="M134 0h95v30l-55 88h55v32h-95v-30l55-88h-55z" />
+  </g>
 </svg>
